@@ -124,9 +124,6 @@ msgstr "AdGuardHome 运行日志 如果填syslog将写入系统日志；如果�
 
 msgid "Verbose log"
 msgstr "详细日志"
-#hide div
-msgid "Add gfwlist"
-msgstr "加入gfw列表"
 
 msgid "Add"
 msgstr "添加"
@@ -136,18 +133,10 @@ msgstr "已添加"
 
 msgid "Not added"
 msgstr "未添加"
-#hide div
-msgid "Del gfwlist"
-msgstr "删除gfw列表"
 
 msgid "Del"
 msgstr "删除"
-#hide div
-msgid "Gfwlist upstream dns server"
-msgstr "gfw列表上游服务器"
 
-msgid "Gfwlist domain upstream dns service"
-msgstr "gfw列表域名上游服务器"
 #hide div
 msgid "Change browser management password"
 msgstr "改变网页登录密码"
@@ -211,9 +200,6 @@ msgstr "自动截短运行日志"
 
 msgid "Auto update ipv6 hosts and restart adh"
 msgstr "自动更新ipv6主机并重启adh"
-
-msgid "Auto update gfwlist and restart adh"
-msgstr "自动更新gfw列表并重启adh"
 
 msgid "Please change time and args in crontab"
 msgstr "请在计划任务中修改时间和参数"

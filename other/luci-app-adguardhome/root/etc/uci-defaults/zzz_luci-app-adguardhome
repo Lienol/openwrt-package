@@ -8,5 +8,9 @@ uci -q batch <<-EOF >/dev/null 2>&1
 	delete AdGuardHome.AdGuardHome.ucitracktest
 EOF
 
-rm -f /tmp/luci-indexcache
+# Disable openwrt official script
+/etc/init.d/adguardhome stop 2>/dev/null
+/etc/init.d/adguardhome disable 2>/dev/null
+
+rm -rf /tmp/luci-indexcache /tmp/luci-modulecache
 exit 0

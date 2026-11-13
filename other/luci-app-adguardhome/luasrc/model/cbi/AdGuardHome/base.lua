@@ -5,7 +5,7 @@ local m, s, o, o1
 local fs = require "nixio.fs"
 local uci = require"luci.model.uci".cursor()
 local configpath = uci:get("AdGuardHome", "AdGuardHome", "configpath") or "/etc/config/AdGuardHome.yaml"
-local binpath = uci:get("AdGuardHome", "AdGuardHome", "binpath") or "/usr/bin/AdGuardHome/AdGuardHome"
+local binpath = uci:get("AdGuardHome", "AdGuardHome", "binpath") or "/usr/bin/AdGuardHome"
 httpport = uci:get("AdGuardHome", "AdGuardHome", "httpport") or "3000"
 
 m = Map("AdGuardHome", "AdGuard Home")
@@ -71,7 +71,7 @@ o.optional = true
 
 ---- bin path
 o = s:option(Value, "binpath", translate("Bin Path"), translate("AdGuardHome Bin path if no bin will auto download"))
-o.default = "/usr/bin/AdGuardHome/AdGuardHome"
+o.default = "/usr/bin/AdGuardHome"
 o.datatype = "string"
 o.optional = false
 o.rmempty = false
@@ -123,7 +123,7 @@ end
 
 ---- work dir
 o = s:option(Value, "workdir", translate("Work dir"), translate("AdGuardHome work dir include rules,audit log and database"))
-o.default = "/usr/bin/AdGuardHome"
+o.default = "/var/AdGuardHome"
 o.datatype = "string"
 o.optional = false
 o.rmempty = false
@@ -166,35 +166,6 @@ o = s:option(Flag, "verbose", translate("Verbose log"))
 o.default = 0
 o.optional = true
 
----- gfwlist 
-local a = luci.sys.call("grep -m 1 -q programadd " .. configpath)
-if (a == 0) then
-    a = "Added"
-else
-    a = "Not added"
-end
-
-o = s:option(Button, "gfwdel", translate("Del gfwlist"), translate(a))
-o.optional = true
-o.inputtitle = translate("Del")
-o.write = function()
-    luci.sys.exec("sh /usr/share/AdGuardHome/gfw2adg.sh del 2>&1")
-    luci.http.redirect(luci.dispatcher.build_url("admin", "services", "AdGuardHome"))
-end
-
-o = s:option(Button, "gfwadd", translate("Add gfwlist"), translate(a))
-o.optional = true
-o.inputtitle = translate("Add")
-o.write = function()
-    luci.sys.exec("sh /usr/share/AdGuardHome/gfw2adg.sh 2>&1")
-    luci.http.redirect(luci.dispatcher.build_url("admin", "services", "AdGuardHome"))
-end
-
-o = s:option(Value, "gfwupstream", translate("Gfwlist upstream dns server"), translate("Gfwlist domain upstream dns service") .. translate(a))
-o.default = "tcp://208.67.220.220:5353"
-o.datatype = "string"
-o.optional = true
-
 ---- chpass
 o = s:option(Value, "hashpass", translate("Change browser management password"), translate("Press load culculate model and culculate finally save/apply"))
 o.default = ""
@@ -221,7 +192,7 @@ o.default = 1
 o.optional = true
 
 ---- backup workdir on shutdown
-local workdir = uci:get("AdGuardHome", "AdGuardHome", "workdir") or "/usr/bin/AdGuardHome"
+local workdir = uci:get("AdGuardHome", "AdGuardHome", "workdir") or "/var/AdGuardHome"
 o = s:option(MultiValue, "backupfile", translate("Backup workdir files when shutdown"))
 o1 = s:option(Value, "backupwdpath", translate("Backup workdir path"))
 local name
@@ -246,7 +217,7 @@ o.default = nil
 o.optional = false
 o.description = translate("Will be restore when workdir/data is empty")
 ----backup workdir path
-o1.default = "/usr/bin/AdGuardHome"
+o1.default = "/etc/AdGuardHome"
 o1.datatype = "string"
 o1.optional = false
 o1.validate = function(self, value)
@@ -271,7 +242,6 @@ o:value("autoupdate", translate("Auto update core"))
 o:value("cutquerylog", translate("Auto tail querylog"))
 o:value("cutruntimelog", translate("Auto tail runtime log"))
 o:value("autohost", translate("Auto update ipv6 hosts and restart adh"))
-o:value("autogfw", translate("Auto update gfwlist and restart adh"))
 o.widget = "checkbox"
 o.default = nil
 o.optional = true
